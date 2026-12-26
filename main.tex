@@ -1405,11 +1405,17 @@ radial direction for eleven tilts and fourteen levels per tilt
 (154 tests, including the limiting rims). It tests selected radial
 and simplex identities, the core integrals and the exponents in the
 strip and cutoff estimates.
-The replacement, BV limits, trace estimates and recovery arguments are
-analytic. No formal verification of the continuum theorems is claimed.
+
+\begingroup
+\hyphenpenalty=10000
+\subsection*{Formalization}
+Let $T$ denote the gradient trace in Green's formula.
+In a distributional formulation on bounded open sets, Lean 4 verifies the liminf constraints $|Du|=1$ for strong $W^{1,1}$ convergence and $|Du|\le 1$ for strong $L^1$ convergence of potentials, together with preservation of the scalar zero-extension condition under clamping and the deduction of $T=-\nu$ from the clamped Green data, while the geometric trace identifications, fractional trace criterion and recovery constructions remain analytic.
 
 \section*{Author contributions and use of AI}
-This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+
+\endgroup
 
 \clearpage
 \begin{thebibliography}{99}

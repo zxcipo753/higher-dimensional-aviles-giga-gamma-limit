@@ -2,7 +2,9 @@
 
 **Peiwei Wu and Qian Peng** · December 26, 2026
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact arithmetic checks](verify.py) · [MIT license](LICENSE)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](higher-dim-aviles-giga-lean4-l93.tar.xz) · [Exact arithmetic checks](verify.py) · [MIT license](LICENSE)
+
+[Zenodo concept DOI for all versions](https://doi.org/10.5281/zenodo.25665008) · [Citation metadata](CITATION.cff)
 
 On the unit ball, the fold $u(x)=|x_d|$ has a jump of size two across its equator. A one-dimensional transition costs $4/3$ per unit area in the normalization below. In every dimension $d\ge 3$ the same fold admits smooth approximations with energy tending to zero. Figure 1 shows how the extra tangential direction makes this possible.
 
@@ -48,7 +50,32 @@ The positive power makes the dyadic sum finite. Equation (23) follows by smoothi
 
 - **Sections 8–10** — These sections treat state fluxes, distance singularities of different codimensions, and the change in the limit under convergence of the potentials alone.
 
+## Lean 4 companion
+
+**The formalization is partial.** Suppose the energies have finite liminf on a bounded open set. Lean proves that $|Du|=1$ almost everywhere under strong $W^{1,1}$ convergence and $|Du|\le 1$ almost everywhere under strong $L^1$ convergence of the potentials. Under clamping, the scalar zero-extension condition persists. Given the weak Green formula, zero scalar trace and the prescribed normal component, Lean also derives the vector trace $T=-\nu$.
+
+The full Γ-limits in Theorem 1 and Corollary 2 remain conditional in Lean. In `HigherAG/Main.lean`, `free_limits` assumes `Sharp` and `Smoothing`. The clamped result `clamped_limits` assumes `TraceTheorem` and `RecoveryInputs`, which requires the recovery constructions when the normal is compatible. The identification of the geometric traces, the fractional trace criterion and the bounded-gradient lift remain analytic.
+
+### Recovery hypotheses
+
+- **P1.1 · Iteration of scalar mass bounds.** In `Replacement.lean`, `finite_replacement` iterates bounds on the mass captured and the cost of replacement. The predicate `Rounds` concerns pairs of real numbers and can encode the desired approximation directly. Selecting disjoint balls, gluing the BV fields, and proving compact support of the change and uniform error control in Lemma 3 remain analytic.
+- **P1.2 · Fixed-field upper bound.** In `Collar.lean`, `LayerEstimate.eventual` gives $F(\varepsilon)<B+t$ for every $t>0$ and all sufficiently small positive $\varepsilon$. The converse follows on paper by taking an empty strip sum ($N=0$). Thus `Smoothing` already assumes a strongly convergent, eventually admissible family for each fixed sharp field $y$ with this bound for $B=C\,\mathrm{mass}(y)$ and a common $C$. The fixed-field bound, including the clamped collar estimates, remains analytic. Lean combines these families into one recovery family for each target.
+
+### Verification record
+
+The 18 modules contain **127 theorems** among 195 named source declarations. The remote `nanoda_bin` run checked **51,565 declarations** without errors. This total includes 260 project declarations, counting generated constants, and 51,305 dependencies. The source audit found **0 sorry**, 0 `admit`, 0 custom axioms and 0 uses of `native_decide`. The export uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The finite rank calculation below is a separate Python check.
+
 ## Reproduction
+
+Check the distributed files before rebuilding the PDF. The following commands also unpack the companion and verify its internal manifest without running Lean.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
+tar -xJf higher-dim-aviles-giga-lean4-l93.tar.xz
+(cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
+~~~
+
+Inside `LEAN_BUNDLE/`, see `SCOPE.md` for the theorem correspondence, `verification.json` for the audit record and `logs/04_nanoda.log` for the declaration count. The manuscript hash in that record identifies the original source used in the audit. The [package checksums](SHA256SUMS.txt) cover the updated source and PDF. The mathematical statements, proofs and Python verifier are unchanged.
 
 Run these commands in the directory containing the manuscript.
 

@@ -1,0 +1,35 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint when using the results, the Lean 4 companion or the verification program."
+type: software
+title: "The scalar Aviles–Giga Γ-limit in dimensions three and higher"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.1.0"
+license: MIT
+repository-code: "https://github.com/zxcipo753/higher-dimensional-aviles-giga-gamma-limit"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25665008"
+    description: "Zenodo concept DOI covering all versions"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "The scalar Aviles–Giga Γ-limit in dimensions three and higher"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  date-published: "2026-12-26"
+  doi: "10.5281/zenodo.25665008"
