@@ -2,7 +2,7 @@
 
 **Peiwei Wu and Qian Peng** · December 26, 2026
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](higher-dim-ag-lean4-l123.tar.xz) · [Exact arithmetic checks](verify.py) · [MIT license](LICENSE)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](higher-dim-ag-lean4-v1.3.1.tar.xz) · [Exact arithmetic checks](verify.py) · [MIT license](LICENSE)
 
 [Zenodo concept DOI for all versions](https://doi.org/10.5281/zenodo.25665008) · [Citation metadata](CITATION.cff)
 
@@ -57,31 +57,31 @@ The positive power makes the dyadic sum finite. Equation (23) follows by smoothi
 | Result | What Lean proves | What the argument still needs |
 | --- | --- | --- |
 | Theorem 1 and Corollary 2 | On bounded open sets, finite liminf forces $\lvert Du\rvert=1$ under strong $W^{1,1}$ convergence and $\lvert Du\rvert\le1$ under strong $L^1$ convergence of potentials. Clamping preserves the scalar zero-extension condition. | General recovery requires sharp approximations and smoothing estimates. Free affine potentials with unit gradient have an explicit zero-cost recovery. |
-| Lemma 3 | Vitali selection and finite truncation give disjoint balls. The replacement argument assumes local prices and a gluing estimate. | The geometric construction must relate the mass to the jump set, control the uniform error and keep the change compactly supported. |
+| Lemma 3 | Vitali selection and finite truncation give disjoint balls. A separate numerical estimate proves decay given a local comparison. | The construction must identify the jump measure, select good levels, glue the fields without seams and control support and errors. |
 | Proposition 4 and Lemma 6 | The clamped Green data imply the vector trace $-\nu$. Given chart and trace estimates, `Matching.matching_lift` derives both rates in the collar. | The geometric trace identification, fractional trace criterion and bounded-gradient lift require analytic proofs. |
 | Cubic fluxes on the two-sphere | An integer certificate proves rank 42 on the 48 reduced coefficients. The kernel consists of translations and infinitesimal rotations. | Reduction of an arbitrary polynomial to this basis and rigidity for general smooth fluxes remain analytic. |
 
 ### The strip estimate in the recovery argument
 
-In `HigherAG/Translations.lean`, `free_by_translations` and `clamp_by_translations` use a sharp approximation family and a strongly convergent, eventually admissible smoothing family. Lean derives the integrated estimate from local energy bounds, directional domination and convergence, vanishing inner energy and a strip bound. The clamped theorem also assumes the trace theorem and requires the recovery data when the normal is compatible.
+In `HigherAG/Translations.lean`, `free_by_translations` and `clamp_by_translations` use a sharp family with decaying budgets and eventually admissible approximants converging in scalar $L^1$. Lean integrates the local bounds using directional domination and convergence, vanishing inner energy and strip estimates. The kernel route derives the local bound from supplied convolution identities. The clamped theorem assumes the trace theorem and requires recovery data for compatible normals.
 
-The clamped criterion requires the increment bound on every strip starting at $7\varepsilon/2\le r<R$ for a sufficiently small collar radius $R$. The formal covering proceeds downwards and can use a strip starting below $4\varepsilon$. Lemma 5 now covers the whole range directly. In (12) the translation segments have length at most $\varepsilon$ and lie in the open $3\varepsilon/2$-neighborhood. This neighborhood fits inside the column enlargement of radius $r/2$ whenever $3\varepsilon\le r$. Take $R$ small enough that all translated points remain in the distance collar. This geometric justification is analytic.
+The clamped criterion requires the increment estimate on strips starting at $7\varepsilon\le s<R$. The last partial strip is bounded by the full strip starting at $7\varepsilon$. Lemma 5 covers this range since $3\varepsilon\le s$. Choose $R$ small enough that all translated points stay in the distance collar. The geometric estimate remains analytic.
 
 ### Verification record
 
-The 37 modules contain **250 theorems and lemmas** (226 theorems and 24 lemmas) among 428 named source declarations. The recorded remote `nanoda_bin` run checked **53,652 declarations** without errors, including 602 project declarations with generated constants and 53,050 dependencies. The source audit found no proof placeholders, custom axioms or uses of `native_decide`. The only axioms in the export are `propext`, `Classical.choice` and `Quot.sound`.
+The 47 modules contain **297 theorems and lemmas** (250 theorems and 47 lemmas) among 484 named source declarations. The recorded `nanoda_bin` run checked **56,575 declarations** without errors, including 697 project declarations with generated constants and 55,878 dependencies. The source audit found no proof placeholders, custom axioms or uses of `native_decide`. The only axioms in the export are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Reproduction
 
-Check the distributed files before rebuilding the PDF. The following commands also unpack the companion and verify its internal manifest without running Lean.
+Download the linked Lean archive into the manuscript directory if it is missing. Check the distributed files before rebuilding the PDF. These commands also verify the unpacked companion without running Lean.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-tar -xJf higher-dim-ag-lean4-l123.tar.xz
-python3 -I -B LEAN_BUNDLE/check_hashes.py --manifest ee33e2fbe4127e50d4b558b4a90767d996e233bc3270b2d57db5e98c0b94b6e8
+tar -xJf higher-dim-ag-lean4-v1.3.1.tar.xz
+python3 -IB LEAN_BUNDLE/check_hashes.py --paper . --manifest 4a29d179fa78002f82e3915a0e7046151dde6b1c1080905c51b39918ca50b028
 ~~~
 
-Inside `LEAN_BUNDLE/`, see `SCOPE.md` for the theorem correspondence, `verification.json` for the audit record and `logs/04_nanoda.log` for the declaration count. The manuscript hash in that record identifies the [original manuscript](https://doi.org/10.5281/zenodo.25665009) used in the audit. The optional `--paper` comparison requires that original source and verifier. The [package checksums](SHA256SUMS.txt) cover the updated source and PDF. The main limits and Python verifier are unchanged. The wider strip estimate and the extension of the relaxation argument to bounded nonnegative Borel jump costs $F$ with $F(0)=0$ and $F(t)=o(t)$ at zero are analytic arguments outside the archive.
+Inside `LEAN_BUNDLE/`, see `SCOPE.md` for the theorem correspondence, `verification.json` for the audit record and `logs/04_nanoda.log` for the declaration count. The `--paper .` check compares the accompanying `main.tex` and `verify.py` with the recorded hashes. The [package checksums](SHA256SUMS.txt) cover the distributed files. For Section 8, Lean proves separate flux estimates and pairing continuity. The BV chain rule, limiting fold argument and extension to general jump costs remain analytic.
 
 Run these commands in the directory containing the manuscript.
 

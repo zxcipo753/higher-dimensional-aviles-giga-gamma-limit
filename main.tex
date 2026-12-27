@@ -331,7 +331,7 @@ cost by taking the smoothing scale to zero first.
     \filldraw[fill=ink!9,draw=ink,thick] (0,0) circle[radius=.9];
     \fill (0,0) circle[radius=1.3pt] node[below left] {$c_i$};
     \draw[<->] (0,0) -- (.9,0) node[midway,above] {$R_i{-}s$};
-    \draw[wall] (130:.95) -- (-1.04,.91) node[left] {$s$};
+    \draw[wall] (130:.95) -- (-1.04,.91) node[left,black] {$s$};
     \node at (0,-1.28) {Base at $t=0$};
   \end{scope}
   \begin{scope}[shift={(3.55cm,0)},x=6.1cm,y=.30cm]
@@ -343,7 +343,7 @@ cost by taking the smoothing scale to zero first.
     \draw[->,gray] (0,0) -- (1.13,0) node[above,black] {$r$};
     \draw[dashed,gray] (1,-5.15) -- (1,5.15);
     \draw[wall,line width=1.8pt] (.9,0) -- (1,0);
-    \node[above,wall] at (.95,.05) {$s$};
+    \node[above,black] at (.95,.05) {$s$};
     \node[below left] at (.9,-.1) {$R_i{-}s$};
     \node[below right] at (1,-.1) {$R_i$};
     \node[fill=ink!9,inner sep=1pt] at (.235,0) {$\sqrt{q^2+t^2}-s$};
@@ -1456,15 +1456,15 @@ The scalar clamp is expressed by zero extension. Given the Green
 identity and normal data, Lean derives the vector trace $-\nu$.
 It also proves the one-dimensional minimum and the rank and kernel
 of the reduced cubic system.
-The 37 modules contain 250 theorems and lemmas, and the recorded kernel
-check covered 53,652 declarations (including dependencies) using only
+The 47 modules contain 297 theorems and lemmas, and the recorded kernel
+check covered 56,575 declarations (including dependencies) using only
 Lean's standard axioms.
 
 The full $\Gamma$-limits are conditional in Lean. The geometric
 approximations and local smoothing bounds remain analytic inputs,
 as does the fractional trace theorem for the clamp. The translation
-criterion uses strips starting at $r\ge7\eps/2$ below a fixed collar
-radius. Lemma~\ref{lem:strip} covers these since $3\eps\le r$.
+criterion for the clamp uses strips starting at $7\eps\le s<R$.
+Lemma~\ref{lem:strip} covers these since $3\eps\le s$.
 The extension to general jump costs in Section~\ref{sec:free} is analytic.
 
 \section*{Author contributions and use of AI}
