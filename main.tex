@@ -1409,8 +1409,14 @@ strip and cutoff estimates.
 \begingroup
 \hyphenpenalty=10000
 \subsection*{Formalization}
-Let $T$ denote the gradient trace in Green's formula.
-In a distributional formulation on bounded open sets, Lean 4 verifies the liminf constraints $|Du|=1$ for strong $W^{1,1}$ convergence and $|Du|\le 1$ for strong $L^1$ convergence of potentials, together with preservation of the scalar zero-extension condition under clamping and the deduction of $T=-\nu$ from the clamped Green data, while the geometric trace identifications, fractional trace criterion and recovery constructions remain analytic.
+On bounded open sets, Lean 4 proves the liminf constraints $|Du|=1$
+in strong $W^{1,1}$ and $|Du|\le1$ in strong $L^1$ of potentials.
+It derives the gradient trace $-\nu$ from the clamped Green data
+and proves the one-dimensional wall minimum and the rank and kernel
+of the reduced cubic system.
+General recovery requires geometric approximation and smoothing estimates,
+and the clamped case also requires a trace theorem.
+The translation criterion assumes the normalized increment estimate for every strip starting at $s\ge7\eps/2$ below the collar radius. Passing from Lemma 5's $s\ge4\eps$ range requires a separate argument.
 
 \section*{Author contributions and use of AI}
 This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.

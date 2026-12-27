@@ -2,7 +2,7 @@
 
 **Peiwei Wu and Qian Peng** · December 26, 2026
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](higher-dim-aviles-giga-lean4-l93.tar.xz) · [Exact arithmetic checks](verify.py) · [MIT license](LICENSE)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](higher-dim-ag-lean4-l123.tar.xz) · [Exact arithmetic checks](verify.py) · [MIT license](LICENSE)
 
 [Zenodo concept DOI for all versions](https://doi.org/10.5281/zenodo.25665008) · [Citation metadata](CITATION.cff)
 
@@ -52,18 +52,26 @@ The positive power makes the dyadic sum finite. Equation (23) follows by smoothi
 
 ## Lean 4 companion
 
-**The formalization is partial.** Suppose the energies have finite liminf on a bounded open set. Lean proves that $|Du|=1$ almost everywhere under strong $W^{1,1}$ convergence and $|Du|\le 1$ almost everywhere under strong $L^1$ convergence of the potentials. Under clamping, the scalar zero-extension condition persists. Given the weak Green formula, zero scalar trace and the prescribed normal component, Lean also derives the vector trace $T=-\nu$.
+**Lean proves the lower constraints and the one-dimensional wall minimum. The full Γ-limits remain conditional in Lean.** For the fold on the unit ball, the one-dimensional minimum is $4/3$ per unit area. The paper's vanishing cost uses multidimensional competitors.
 
-The full Γ-limits in Theorem 1 and Corollary 2 remain conditional in Lean. In `HigherAG/Main.lean`, `free_limits` assumes `Sharp` and `Smoothing`. The clamped result `clamped_limits` assumes `TraceTheorem` and `RecoveryInputs`, which requires the recovery constructions when the normal is compatible. The identification of the geometric traces, the fractional trace criterion and the bounded-gradient lift remain analytic.
+| Result | What Lean proves | What the argument still needs |
+| --- | --- | --- |
+| Theorem 1 and Corollary 2 | On bounded open sets, finite liminf forces $\lvert Du\rvert=1$ under strong $W^{1,1}$ convergence and $\lvert Du\rvert\le1$ under strong $L^1$ convergence of potentials. Clamping preserves the scalar zero-extension condition. | General recovery requires sharp approximations and smoothing estimates. Free affine potentials with unit gradient have an explicit zero-cost recovery. |
+| Lemma 3 | Vitali selection and finite truncation give disjoint balls. The replacement argument assumes local prices and a gluing estimate. | The geometric construction must relate the mass to the jump set, control the uniform error and keep the change compactly supported. |
+| Proposition 4 and Lemma 6 | The clamped Green data imply the vector trace $-\nu$. Given chart and trace estimates, `Matching.matching_lift` derives both rates in the collar. | The geometric trace identification, fractional trace criterion and bounded-gradient lift require analytic proofs. |
+| Cubic fluxes on the two-sphere | An integer certificate proves rank 42 on the 48 reduced coefficients. The kernel consists of translations and infinitesimal rotations. | Reduction of an arbitrary polynomial to this basis and rigidity for general smooth fluxes remain analytic. |
 
-### Recovery hypotheses
+### The strip estimate in the recovery argument
 
-- **P1.1 · Iteration of scalar mass bounds.** In `Replacement.lean`, `finite_replacement` iterates bounds on the mass captured and the cost of replacement. The predicate `Rounds` concerns pairs of real numbers and can encode the desired approximation directly. Selecting disjoint balls, gluing the BV fields, and proving compact support of the change and uniform error control in Lemma 3 remain analytic.
-- **P1.2 · Fixed-field upper bound.** In `Collar.lean`, `LayerEstimate.eventual` gives $F(\varepsilon)<B+t$ for every $t>0$ and all sufficiently small positive $\varepsilon$. The converse follows on paper by taking an empty strip sum ($N=0$). Thus `Smoothing` already assumes a strongly convergent, eventually admissible family for each fixed sharp field $y$ with this bound for $B=C\,\mathrm{mass}(y)$ and a common $C$. The fixed-field bound, including the clamped collar estimates, remains analytic. Lean combines these families into one recovery family for each target.
+In `HigherAG/Translations.lean`, `free_by_translations` and `clamp_by_translations` use a sharp approximation family and a strongly convergent, eventually admissible smoothing family. Lean derives the integrated estimate from local energy bounds, directional domination and convergence, vanishing inner energy and a strip bound. The clamped theorem also assumes the trace theorem and requires the recovery data when the normal is compatible.
+
+The translation criterion assumes the normalized increment estimate for every strip starting at `s≥7ε/2` below the collar radius. Passing from Lemma 5's `s≥4ε` range requires a separate argument. Section 7 sums upwards, whereas the formal covering proceeds downwards. The integrated region still starts at $7\varepsilon$. Halving the outer radius can put the last covering strip below $4\varepsilon$. For example, a strip ending at $7.5\varepsilon$ starts at $3.75\varepsilon$.
+
+Here is the additional argument, outside the formalization. Shrink the collar so that the sharp gradient agrees there with $Q=D\delta$. Split the displacement $\varepsilon h$ into two equal steps. The inequality $\lvert a+b\rvert^2\le 2(\lvert a\rvert^2+\lvert b\rvert^2)$ gives the normalization $1/(\varepsilon/2)$ for each term. Since $\delta$ is 1-Lipschitz and $\lvert h\rvert\le1$, both starting distances lie in $[s-\varepsilon/2,2s+\varepsilon/2]\subset[3s/4,3s)$. The strips starting at $3s/4$ and $3s/2$ cover this interval. Both starts exceed $4(\varepsilon/2)$, so Lemma 5 at half scale gives the required bound with a different constant.
 
 ### Verification record
 
-The 18 modules contain **127 theorems** among 195 named source declarations. The remote `nanoda_bin` run checked **51,565 declarations** without errors. This total includes 260 project declarations, counting generated constants, and 51,305 dependencies. The source audit found **0 sorry**, 0 `admit`, 0 custom axioms and 0 uses of `native_decide`. The export uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The finite rank calculation below is a separate Python check.
+The 37 modules contain **250 theorems and lemmas** (226 theorems and 24 lemmas) among 428 named source declarations. The recorded remote `nanoda_bin` run checked **53,652 declarations** without errors, including 602 project declarations with generated constants and 53,050 dependencies. The source audit found no proof placeholders, custom axioms or uses of `native_decide`. The only axioms in the export are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Reproduction
 
@@ -71,11 +79,11 @@ Check the distributed files before rebuilding the PDF. The following commands al
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-tar -xJf higher-dim-aviles-giga-lean4-l93.tar.xz
-(cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
+tar -xJf higher-dim-ag-lean4-l123.tar.xz
+python3 -I -B LEAN_BUNDLE/check_hashes.py --manifest ee33e2fbe4127e50d4b558b4a90767d996e233bc3270b2d57db5e98c0b94b6e8
 ~~~
 
-Inside `LEAN_BUNDLE/`, see `SCOPE.md` for the theorem correspondence, `verification.json` for the audit record and `logs/04_nanoda.log` for the declaration count. The manuscript hash in that record identifies the original source used in the audit. The [package checksums](SHA256SUMS.txt) cover the updated source and PDF. The mathematical statements, proofs and Python verifier are unchanged.
+Inside `LEAN_BUNDLE/`, see `SCOPE.md` for the theorem correspondence, `verification.json` for the audit record and `logs/04_nanoda.log` for the declaration count. The manuscript hash in that record identifies the [original manuscript](https://doi.org/10.5281/zenodo.25665009) used in the audit. The optional `--paper` comparison requires that original source and verifier. The [package checksums](SHA256SUMS.txt) cover the updated source and PDF. The mathematical statements, proofs and Python verifier are unchanged.
 
 Run these commands in the directory containing the manuscript.
 
