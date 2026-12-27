@@ -31,14 +31,14 @@ For an admissible clamp the limiting gradient may point outwards or have no boun
 
 ## Comparison with the plane
 
-Theorems 1 and 2 of [Qian Peng and Peiwei Wu, *The Aviles–Giga Γ-limit on planar Lipschitz domains with free and clamped boundary conditions*](https://doi.org/10.5281/zenodo.25660176) give the $d=2$ counterpart. Together the papers give the dimensional dichotomy for the scalar free and exactly clamped problems in strong $W^{1,1}$ on bounded Lipschitz domains.
+Theorems 1 and 2 of [Qian Peng and Peiwei Wu, *The Aviles–Giga Γ-limit on planar Lipschitz domains with free and clamped boundary conditions*](https://doi.org/10.5281/zenodo.25659805) give the $d=2$ counterpart. Together the papers give the dimensional dichotomy for the scalar free and exactly clamped problems in strong $W^{1,1}$ on bounded Lipschitz domains.
 
 The planar paper uses $2I_\varepsilon$. In the normalization here, its finite free limit is the integral of the cubed jump size with coefficient $1/6$. Finiteness also requires the eikonal constraint and finite variation of the two entropy productions specified there. With the admissible clamp and zero scalar trace, an outward gradient trace adds $4/3$ per unit length. In $d\ge 3$ both costs vanish. The higher-dimensional proof is independent of the planar density theorem.
 
 ## Proof guide
 
 - **Sections 2–4** — Lemma 3 replaces jumps inside the original gradient field, leaving the potential unchanged near the boundary of each replacement ball. The directional increment formula (11) turns small squared jump mass into a diffuse energy bound. Inward translations and interpolation on simplices give free recovery on Lipschitz domains.
-- **Sections 5–7** — Proposition 4 constructs a bounded-gradient lift. For the boundary distance $\delta$, put $Q=D\delta$ and $S_r=\{r\le\delta<2r\}$. Lemma 5 controls both the squared jump mass on $S_r$ and the normalized increment below for $0<\varepsilon\le r/4$ and $\lvert h\rvert\le1$.
+- **Sections 5–7** — Proposition 4 constructs a bounded-gradient lift. For the boundary distance $\delta$, put $Q=D\delta$ and $S_r=\{r\le\delta<2r\}$. Lemma 5 controls both the squared jump mass on $S_r$ and the normalized increment below for $0<\varepsilon\le r/3$ and $\lvert h\rvert\le1$.
 
 $$
 \frac1{\varepsilon}\int_{S_r}
@@ -65,9 +65,7 @@ The positive power makes the dyadic sum finite. Equation (23) follows by smoothi
 
 In `HigherAG/Translations.lean`, `free_by_translations` and `clamp_by_translations` use a sharp approximation family and a strongly convergent, eventually admissible smoothing family. Lean derives the integrated estimate from local energy bounds, directional domination and convergence, vanishing inner energy and a strip bound. The clamped theorem also assumes the trace theorem and requires the recovery data when the normal is compatible.
 
-The translation criterion assumes the normalized increment estimate for every strip starting at `s≥7ε/2` below the collar radius. Passing from Lemma 5's `s≥4ε` range requires a separate argument. Section 7 sums upwards, whereas the formal covering proceeds downwards. The integrated region still starts at $7\varepsilon$. Halving the outer radius can put the last covering strip below $4\varepsilon$. For example, a strip ending at $7.5\varepsilon$ starts at $3.75\varepsilon$.
-
-Here is the additional argument, outside the formalization. Shrink the collar so that the sharp gradient agrees there with $Q=D\delta$. Split the displacement $\varepsilon h$ into two equal steps. The inequality $\lvert a+b\rvert^2\le 2(\lvert a\rvert^2+\lvert b\rvert^2)$ gives the normalization $1/(\varepsilon/2)$ for each term. Since $\delta$ is 1-Lipschitz and $\lvert h\rvert\le1$, both starting distances lie in $[s-\varepsilon/2,2s+\varepsilon/2]\subset[3s/4,3s)$. The strips starting at $3s/4$ and $3s/2$ cover this interval. Both starts exceed $4(\varepsilon/2)$, so Lemma 5 at half scale gives the required bound with a different constant.
+The clamped criterion requires the increment bound on every strip starting at $7\varepsilon/2\le r<R$ for a sufficiently small collar radius $R$. The formal covering proceeds downwards and can use a strip starting below $4\varepsilon$. Lemma 5 now covers the whole range directly. In (12) the translation segments have length at most $\varepsilon$ and lie in the open $3\varepsilon/2$-neighborhood. This neighborhood fits inside the column enlargement of radius $r/2$ whenever $3\varepsilon\le r$. Take $R$ small enough that all translated points remain in the distance collar. This geometric justification is analytic.
 
 ### Verification record
 
@@ -83,7 +81,7 @@ tar -xJf higher-dim-ag-lean4-l123.tar.xz
 python3 -I -B LEAN_BUNDLE/check_hashes.py --manifest ee33e2fbe4127e50d4b558b4a90767d996e233bc3270b2d57db5e98c0b94b6e8
 ~~~
 
-Inside `LEAN_BUNDLE/`, see `SCOPE.md` for the theorem correspondence, `verification.json` for the audit record and `logs/04_nanoda.log` for the declaration count. The manuscript hash in that record identifies the [original manuscript](https://doi.org/10.5281/zenodo.25665009) used in the audit. The optional `--paper` comparison requires that original source and verifier. The [package checksums](SHA256SUMS.txt) cover the updated source and PDF. The mathematical statements, proofs and Python verifier are unchanged.
+Inside `LEAN_BUNDLE/`, see `SCOPE.md` for the theorem correspondence, `verification.json` for the audit record and `logs/04_nanoda.log` for the declaration count. The manuscript hash in that record identifies the [original manuscript](https://doi.org/10.5281/zenodo.25665009) used in the audit. The optional `--paper` comparison requires that original source and verifier. The [package checksums](SHA256SUMS.txt) cover the updated source and PDF. The main limits and Python verifier are unchanged. The wider strip estimate and the extension of the relaxation argument to bounded nonnegative Borel jump costs $F$ with $F(0)=0$ and $F(t)=o(t)$ at zero are analytic arguments outside the archive.
 
 Run these commands in the directory containing the manuscript.
 

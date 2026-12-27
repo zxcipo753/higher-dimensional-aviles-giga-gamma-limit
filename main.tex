@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno,oneside]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb,mathtools}
-\usepackage[letterpaper,textwidth=6.16in,textheight=8.85in,centering,
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.03in,centering,
             headheight=14pt,headsep=17pt]{geometry}
 \usepackage[expansion=false]{microtype}
 \usepackage{tikz}
@@ -61,17 +61,17 @@
 
 \begin{document}
 \begin{abstract}
-On bounded Lipschitz domains in dimension $d\ge3$, the strong
-$W^{1,1}$ \mbox{$\Gamma$-limit} of the scalar Aviles--Giga energy with free
-boundary is zero when $|Du|=1$ almost everywhere and infinite otherwise.
-The exact traces
-$v=0$ and $\partial_\nu v=-1$ are admissible precisely when the outward
-normal belongs to $H^{1/2}$. In that case only the zero scalar trace
-persists. Radial replacements inside small balls reduce the integral of
-the squared gradient jump while preserving the potential near each sphere.
-A summable estimate on dyadic strips controls the cost of smoothing the
-distance near the boundary. In strong $L^1$ of potentials the constraint
-becomes $|Du|\le1$. Strong gradient compactness fails even at vanishing energy.
+On every bounded Lipschitz domain in dimension $d\ge3$, the strong
+$W^{1,1}$ $\Gamma$-limit of the scalar Aviles--Giga energy with free
+boundary is zero if $|Du|=1$ a.e.\ and infinite otherwise.
+The clamp $v=0$, $\partial_\nu v=-1$ is admissible exactly when the
+outward unit normal belongs to $H^{1/2}$. In that case the limit retains
+only the scalar boundary condition. Under strong $L^1$ convergence of
+potentials the constraint becomes $|Du|\le1$, and gradients can lose
+compactness even at vanishing energy. We remove jumps of arbitrary angle
+by inserting tilted radial profiles into the given potential. Averaging
+the joining levels controls the squared jumps, and a summable estimate
+on boundary strips permits smoothing with both traces fixed.
 \end{abstract}
 \maketitle
 \vspace{-.7em}
@@ -80,8 +80,8 @@ becomes $|Du|\le1$. Strong gradient compactness fails even at vanishing energy.
 
 Consider the fold $u(x)=|x_d|$. A smooth transition depending only on
 $x_d$ must pass through a zero of the gradient. In three dimensions a unit
-gradient can turn in the two directions along the fold. This creates an
-axial singularity and two interfaces. We show how to make their total cost
+gradient can turn in the two directions along the fold. Our radial construction introduces
+an axial singularity and two interfaces. We show how to make their total cost
 arbitrarily small, first for a fold of any angle and then for every solution
 of the eikonal equation.
 
@@ -136,12 +136,14 @@ one-dimensional benchmarks are
 \]
 Set $\mathcal J=+\infty$ off this class. Indeed, fixing a tangential slope of
 length $b<1$ leaves two normal slopes $\pm a$, where $a^2=1-b^2$. A
-profile $s$ joining them pays per unit area at least
+locally absolutely continuous profile $s$ with limits $-a,a$ at
+$-\infty,+\infty$ pays per unit area at least
 \[
  \frac12\int_{\R}\left(\eps |s'|^2+\eps^{-1}(a^2-s^2)^2\right)dt
  \ \ge\ \int_{-a}^a (a^2-\tau^2)\,d\tau=\frac{4a^3}{3}
  =\frac{(2a)^3}{6}.
 \]
+Indeed the integrand dominates the derivative of $a^2s-s^3/3$.
 The increasing profile $s(t)=a\tanh(at/\eps)$ attains equality.
 For $|x_d|$ on the unit ball the two predictions are thus $4\omega_k/3$
 and $8\omega_k/3$, where $\omega_k=|B_1^k|$. The actual free limit is
@@ -167,7 +169,7 @@ complete dimensional dichotomy for the free and exactly clamped problems
 on bounded Lipschitz domains in $d\ge2$ in strong $W^{1,1}$. To compare
 the formulas, divide the energies in \cite{PW} by two.
 
-In the plane the free limit is the relaxation $\overline{\mathcal J}$
+In the plane, by \cite{PW}, the free limit is the relaxation $\overline{\mathcal J}$
 of $\mathcal J$. It is finite precisely for eikonal potentials whose
 two entropy productions in \cite[eq.~(3)]{PW} form a finite vector
 measure. On this class $\overline{\mathcal J}$ equals the cubic
@@ -197,7 +199,7 @@ we have $\delta(x_0+ry)/r=-x_0\cdot y+O(r)$. In the two slabs
 \]
 the signs of $m$ are opposite for all large $j$. Both slabs have fixed
 positive volume and $D\delta(x_0+ry)$ approaches $-x_0$ uniformly there.
-Thus $Du$ has no one-sided approximate or mean trace at any boundary
+Thus $Du$ has no one-sided approximate or $L^1$ mean trace at any boundary
 point. Its clamped cost is still zero.
 
 \subsection{Earlier results and the proof strategy}
@@ -365,8 +367,10 @@ second tangential direction enters.
 \subsection{A replacement inside the given field}
 For a general jump the two slopes can have a common tangential component.
 Moreover, even if the jump is nearly flat, the potential need not agree
-with an affine fold on the boundary of any ball. The following lemma deals
-with both difficulties.
+with an affine fold on the boundary of any ball. We tilt the radial profile by mixing one base coordinate with
+the value of the potential. This preserves the eikonal equation and
+turns the model reversal into the desired fold. Varying the height
+of the tilted profile then lets us join it to the original field.
 
 \begin{lemma}[Interior replacement]\label{lem:replacement}
 Let $w$ be as above and $\mu_w(U)<\infty$. For every $\sigma>0$
@@ -523,8 +527,9 @@ cutoff near each $\overline F_i$ where $DH_i$ is locally $W^{1,1}$.
 The exceptional set of non-Lebesgue points of either gradient has
 volume zero. By coarea it meets almost every level of $D_i$ in an
 $\HH^k$-null set. On these good levels the two traces at the reduced
-boundary of $F_i$ are the respective Lebesgue values. At density zero
-or one the selected field has an approximate limit. The remaining
+boundary of $F_i$ are the respective Lebesgue values. At $\HH^k$-almost every point of the same level
+where $F_i$ has density zero or one, the selected field has an
+approximate limit by boundedness. The remaining
 essential boundary is $\HH^k$-null. Off the levels only one branch is
 active locally, and the new branch carries no jump in its active region.
 Consequently
@@ -643,14 +648,16 @@ contributes the projection factor $|\nu_P\cdot h|/|h|$. This proves
 \eqref{direction}. Both sides vanish for $h=0$.
 
 For a measurable $S$ write $S_\rho=\{x:\dist(x,S)<\rho\}$ in the next
-estimate only. If $S_{2\eps}\Subset U$, integration of the unsigned
+estimate only. If $S_{3\eps/2}\Subset U$, integration of the unsigned
 increments along lines gives
 \begin{equation}\label{variation}
  \int_S|\Delta_{\eps h}P|\,dx\le
-          \eps|h|\,|DP|(S_{2\eps})\qquad (|h|\le1).
+          \eps|h|\,|DP|(S_{3\eps/2})\qquad (|h|\le1).
 \end{equation}
 Each point of the sliced variation can occur in intervals starting in
-$S$ for at most $\eps|h|$ of line length. The estimate also holds for
+$S$ for at most $\eps|h|$ of line length. All these intervals lie in
+$S_{3\eps/2}$ since their lengths are at most $\eps$.
+The estimate also holds for
 interior neighborhoods by exhaustion, and uses only local BV regularity.
 
 \subsection{An interior estimate}
@@ -753,6 +760,42 @@ $1/j$ and its energy is at most $C\mu_{z_j}(U_j)+1/j$.
 Use index $j$ on $(\eps_{j+1},\eps_j]$. This gives the upper bound for
 the whole parameter family and proves the free part of
 Theorem~\ref{thm:main}.
+
+\begin{remark}[Other jump costs]
+Ignat and Merlet \cite[Remark~3]{IM} discuss power costs in higher
+dimensions. In fact the relaxation assertion of Corollary~\ref{cor:top}
+holds with $t^3/6$ replaced by any bounded Borel function
+$F:[0,2]\to[0,\infty)$ with $F(0)=0$ and $F(t)=o(t)$ at zero.
+Keep the same BV domain. This includes every power $t^p$ with $p>1$.
+
+To see this, use $A(t)=F(t)+t^2$ as the jump density throughout
+Lemma~\ref{lem:replacement} for the piecewise affine seeds above.
+Since $0<A(t)\le Ct$ for $t>0$, the mass is finite and its tangent
+density in \eqref{tangent} is $A(2a)>0$. This follows by differentiation
+of the weighted measure, without continuity of $F$. The missed mass
+estimate \eqref{missed} changes by the same substitution.
+
+For any $\tau>0$ we have $A(t)\le\tau t+C_\tau t^2$ on $[0,2]$.
+Thus with $\ell=|DH_i-P_\rho|$ the coarea integrand in
+\eqref{average} becomes $\ell A(\ell)\le\tau\ell^2+C_\tau\ell^3$.
+Replace $P_\rho$ by $DU_0$ in these two powers at cost $o(1)$ for
+fixed parameters and packing. For the quadratic term the Jacobian
+cancels exactly. In the notation of \eqref{tilt}, taking the dot product of
+$\mathcal B(Df)$ with $(b,0,\ldots,0,a\,\mathrm{sign}\,t)$ gives a.e.
+\[
+       |(DH-DU_0)\circ T|^2\det DT=a|Dg|^2 .
+\]
+Since $|Dg|^2|dt/ds|=2$ on either half in \eqref{gapcost}, the
+integral of $|Dg|^2$ there is at most $C_k\eta R^{k+1}$.
+After division by $a\eta R_i$ and summation, \eqref{gapcost}
+for the cubic term thus gives a total joining cost at most
+\[
+ C_k\tau+C_{b,\tau}\eta(1+|\log\eta|)+o(1).
+\]
+Choose $\tau$ first for the given fold, then $\zeta,\eta$ and the
+packing, and finally $\rho$. The same covering gives arbitrarily
+small $A$-mass, and the convergence argument above is unchanged.
+\end{remark}
 
 \section{Admissibility of the exact clamp}\label{sec:lift}
 
@@ -865,21 +908,19 @@ Hessian bounded above by $(cr)^{-1}I$. Subtracting a common quadratic
 makes their infimum concave. Thus $\delta$ is locally semiconcave and
 $Q\in\BV_{\loc}$.
 
-A variation bound of order one on each dyadic strip would accumulate
-over the infinitely many scales. The gain below comes from estimating
-one factor of each squared difference by oscillation about a plane.
-This replaces the use of planar entropies in the strip argument of
-\cite[Section~33]{PW}.
+A constant bound per strip is not summable. We estimate one factor of
+each squared difference by oscillation about a plane, replacing the
+planar entropies of \cite[Section~33]{PW}.
 
 \begin{lemma}[Dyadic strips]\label{lem:strip}
 Let $S_r=\{x\in\Omega:r\le\delta(x)<2r\}$ and
-$\beta=1/(2(k+2))$. For all sufficiently small $r$, all
-$0<\eps\le r/4$ and all $|h|\le1$,
+$\beta=1/(2(k+2))$. Then $\mu_\delta(\Omega)<\infty$ and for
+all sufficiently small $r$, all
+$0<\eps\le r/3$ and all $|h|\le1$,
 \begin{equation}\label{strips}
        \mu_\delta(S_r)\le C r^\beta,\qquad
        \frac1\eps\int_{S_r}|\Delta_{\eps h}Q|^2\,dx\le C r^\beta .
 \end{equation}
-In particular $\mu_\delta(\Omega)<\infty$.
 \end{lemma}
 
 \begin{proof}
@@ -958,7 +999,7 @@ For a jump in $V_C$ use \eqref{normal} on one factor of $|[Q]|^2$
 and bound the integral of the other by the variation. For an increment
 starting in $V_C$ the translated point lies in the enlarged column.
 Use the same oscillation bound and then \eqref{variation}, observing
-that $2\eps\le r/2$. In particular no jump of a field restricted to
+that $3\eps/2\le r/2$. In particular no jump of a field restricted to
 the column is introduced. Either left side of \eqref{strips} is bounded
 in the chart by $C_L\sum_C r^k\theta_C^{1/(k+2)}$.
 
@@ -1351,7 +1392,6 @@ on all of $\R^3$ and $\mu_\rho=0$. Applying \eqref{smooth} on a larger
 neighborhood gives zero cost by convolution on any bounded domain,
 including one meeting the axis.
 
-\clearpage
 \section{Convergence of the potentials}\label{sec:topology}
 
 The eikonal constraint survives strong convergence of gradients.
@@ -1401,7 +1441,8 @@ The three constant and three skew fields lie in the kernel, accounting
 for all six remaining dimensions. This gives an independent finite check
 of the cubic restriction and of the residual $432/625$.
 The program also checks the graph and coarea identities in a fixed
-radial direction for eleven tilts and fourteen levels per tilt
+radial direction for eleven tilts, each with $s=1/25$ and
+fourteen radial samples $q=j/25$, $1\le j\le14$
 (154 tests, including the limiting rims). It tests selected radial
 and simplex identities, the core integrals and the exponents in the
 strip and cutoff estimates.
@@ -1411,15 +1452,23 @@ strip and cutoff estimates.
 \subsection*{Formalization}
 On bounded open sets, Lean 4 proves the liminf constraints $|Du|=1$
 in strong $W^{1,1}$ and $|Du|\le1$ in strong $L^1$ of potentials.
-It derives the gradient trace $-\nu$ from the clamped Green data
-and proves the one-dimensional wall minimum and the rank and kernel
+The scalar clamp is expressed by zero extension. Given the Green
+identity and normal data, Lean derives the vector trace $-\nu$.
+It also proves the one-dimensional minimum and the rank and kernel
 of the reduced cubic system.
-General recovery requires geometric approximation and smoothing estimates,
-and the clamped case also requires a trace theorem.
-The translation criterion assumes the normalized increment estimate for every strip starting at $s\ge7\eps/2$ below the collar radius. Passing from Lemma 5's $s\ge4\eps$ range requires a separate argument.
+The 37 modules contain 250 theorems and lemmas, and the recorded kernel
+check covered 53,652 declarations (including dependencies) using only
+Lean's standard axioms.
+
+The full $\Gamma$-limits are conditional in Lean. The geometric
+approximations and local smoothing bounds remain analytic inputs,
+as does the fractional trace theorem for the clamp. The translation
+criterion uses strips starting at $r\ge7\eps/2$ below a fixed collar
+radius. Lemma~\ref{lem:strip} covers these since $3\eps\le r$.
+The extension to general jump costs in Section~\ref{sec:free} is analytic.
 
 \section*{Author contributions and use of AI}
-This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \endgroup
 
@@ -1494,8 +1543,8 @@ Calc. Var. Partial Differential Equations \textbf{61} (2022), no.~4, Paper No.~1
 
 \bibitem{PW}
 Q.~Peng and P.~Wu,
-\doi{10.5281/zenodo.25660176}{The Aviles--Giga $\Gamma$-limit on planar Lipschitz domains with free and clamped boundary conditions},
-Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25660176}{doi:10.5281/zenodo.25660176}.
+\doi{10.5281/zenodo.25659805}{The Aviles--Giga $\Gamma$-limit on planar Lipschitz domains with free and clamped boundary conditions},
+Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25659805}{doi:10.5281/zenodo.25659805}.
 
 \bibitem{P07}
 A.~Poliakovsky,
